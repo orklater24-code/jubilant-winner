@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ConsumerLuxe — The American Registry of Verified Shopping Allowances</title>
+<meta name="description" content="A private, audited registry of pre-funded digital retail credits available to verified U.S. residents. Issued under FTC-aligned standards." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,600;9..144,700;9..144,900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  :root{
+    --ivory:#f3efe6;
+    --ivory-2:#ece6d8;
+    --ink:#0b0f14;
+    --ink-2:#1a2230;
+    --rule:#1b1b1b22;
+    --muted:#6a6256;
+    --emerald:#0f5132;
+    --emerald-2:#136a43;
+    --gold:#b8903c;
+    --rust:#8b2e1c;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--ivory);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-feature-settings:"ss01","ss02";-webkit-font-smoothing:antialiased}
+  body{background:
+    radial-gradient(1200px 600px at 110% -10%, #ffffff55, transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, #ffffff33, transparent 60%),
+    var(--ivory);
+  }
+  .serif{font-family:'Fraunces',Georgia,serif;font-optical-sizing:auto;letter-spacing:-0.02em}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-feature-settings:"tnum"}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 22px}
+  .rule{height:1px;background:var(--rule);width:100%}
+  .chip{display:inline-flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--rule);border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:#ffffff80}
+  .chip .dot{width:6px;height:6px;border-radius:50%;background:var(--emerald-2);box-shadow:0 0 0 3px #136a4322;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;font-weight:600;font-size:13px;letter-spacing:.02em;border:1px solid transparent;transition:transform .2s ease, background .2s ease, color .2s ease}
+  .btn-ink{background:var(--ink);color:var(--ivory)}
+  .btn-ink:hover{background:#000;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-ghost:hover{background:var(--ink);color:var(--ivory)}
+  .btn-gold{background:var(--gold);color:#1a1206}
+  .btn-gold:hover{filter:brightness(1.05)}
+  /* Masthead */
+  .mast{border-bottom:1px solid var(--rule);background:#ffffffaa;backdrop-filter:blur(8px);position:sticky;top:0;z-index:50}
+  .mast .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mast .top .l,.mast .top .r{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .mast .mid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .brand{font-family:'Fraunces',serif;font-weight:900;font-size:34px;letter-spacing:-0.04em;line-height:1}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-weight:500;font-size:10px;letter-spacing:.34em;color:var(--muted);margin-top:6px;text-transform:uppercase}
+  .mast .left,.mast .right{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .mast .right{text-align:right}
+  .nav{display:flex;gap:22px;justify-content:center;padding:10px 0;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  .nav a{color:var(--ink);opacity:.75}
+  .nav a:hover{opacity:1}
+  /* Ticker */
+  .ticker{background:var(--ink);color:var(--ivory);overflow:hidden;border-bottom:1px solid #000}
+  .ticker .track{display:flex;gap:48px;white-space:nowrap;padding:10px 0;animation:scroll 60s linear infinite;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+  .ticker .track span{display:inline-flex;align-items:center;gap:12px}
+  .ticker .track i{color:var(--gold)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* Hero */
+  .hero{padding:48px 0 30px;position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:48px;align-items:end}
+  .kicker{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:22px}
+  .kicker .line{flex:0 0 60px;height:1px;background:var(--ink)}
+  .display{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(44px,7vw,92px);line-height:.95;letter-spacing:-0.035em}
+  .display em{font-style:italic;font-weight:400;color:var(--emerald)}
+  .lede{margin-top:22px;max-width:46ch;font-size:16px;line-height:1.55;color:#2a2a2a}
+  .hero-aside{border-left:1px solid var(--rule);padding-left:28px}
+  .counter{display:flex;align-items:baseline;gap:6px;font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:500;letter-spacing:-.02em}
+  .counter .unit{font-size:13px;color:var(--muted);letter-spacing:.2em;text-transform:uppercase}
+  .aside-list{margin-top:22px;display:grid;gap:10px}
+  .aside-list li{list-style:none;display:flex;justify-content:space-between;font-size:12px;letter-spacing:.04em;padding:8px 0;border-bottom:1px dashed var(--rule)}
+  .aside-list li span:last-child{color:var(--emerald);font-weight:600}
+  /* Marquee of logos */
+  .partners{padding:22px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin-top:36px}
+  .partners .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:center;opacity:.75}
+  .partners .grid div{font-family:'Fraunces',serif;font-weight:600;font-size:18px;letter-spacing:.02em;text-align:center;color:#2a2a2a}
+  /* Section header editorial */
+  .sec-head{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:end;padding:28px 0 18px;border-bottom:1px solid var(--rule)}
+  .sec-head .num{font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--muted)}
+  .sec-head h2{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(28px,3.4vw,44px);line-height:1;letter-spacing:-0.02em;margin:0}
+  .sec-head .meta{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-align:right}
+  /* Registry grid */
+  .grid-reg{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:26px 0}
+  @media (max-width:1024px){.grid-reg{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.grid-reg{grid-template-columns:1fr}}
+  .card{position:relative;background:#fff;border:1px solid var(--rule);border-radius:2px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s ease, box-shadow .35s ease}
+  .card:hover{transform:translateY(-4px);box-shadow:0 30px 50px -20px rgba(10,14,20,.22)}
+  .card .idx{position:absolute;top:10px;left:10px;z-index:3;font-family:'Fraunces',serif;font-style:italic;font-size:12px;background:#fff;padding:3px 8px;border:1px solid var(--rule);border-radius:2px;color:var(--ink)}
+  .card .tier{position:absolute;top:10px;right:10px;z-index:3;font-size:9px;letter-spacing:.22em;text-transform:uppercase;background:var(--ink);color:var(--ivory);padding:4px 8px;border-radius:2px}
+  .media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd}
+  .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 900ms ease, transform 8s ease}
+  .media img.on{opacity:1;transform:scale(1.05)}
+  .media .dots{position:absolute;left:10px;bottom:10px;display:flex;gap:5px;z-index:2}
+  .media .dots i{width:6px;height:6px;border-radius:50%;background:#ffffff88;transition:all .3s}
+  .media .dots i.on{background:#fff;width:16px;border-radius:3px}
+  .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,#00000055 100%)}
+  .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .cat{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .title{font-family:'Fraunces',serif;font-weight:600;font-size:18px;line-height:1.15;letter-spacing:-0.01em}
+  .price{display:flex;align-items:baseline;gap:8px;margin-top:-2px}
+  .price .amt{font-family:'Fraunces',serif;font-weight:700;font-size:22px}
+  .price .lbl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .voucher{background:var(--ivory-2);border:1px dashed #00000033;padding:8px 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .voucher .k{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .voucher .v{font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500}
+  .voucher .v .hide{filter:blur(5px);user-select:none;background:#fff;padding:0 4px;border-radius:2px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+  .a-btn{display:flex;align-items:center;justify-content:center;gap:6px;height:38px;border-radius:2px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;cursor:pointer;border:1px solid var(--ink);transition:all .2s}
+  .a-reveal{background:var(--ink);color:var(--ivory)}
+  .a-reveal:hover{background:#000}
+  .a-reveal.done{background:var(--emerald);border-color:var(--emerald);color:#fff}
+  .a-shop{background:transparent;color:var(--ink)}
+  .a-shop:hover{background:var(--ink);color:var(--ivory)}
+  /* Stats band */
+  .band{background:var(--ink);color:var(--ivory);padding:42px 0;margin:36px 0}
+  .band .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+  .band .k{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:#cbb78a}
+  .band .v{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(30px,3.4vw,48px);letter-spacing:-0.02em;margin-top:6px}
+  .band .s{font-size:12px;color:#b6b0a0;margin-top:4px}
+  /* Mid ad */
+  .ad{border:1px dashed #00000033;background:#ffffff66;border-radius:2px;padding:14px;text-align:center;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+  /* Reviews */
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:24px 0}
+  @media (max-width:900px){.rev-grid{grid-template-columns:1fr}}
+  .rev{background:#fff;border:1px solid var(--rule);padding:22px;position:relative}
+  .rev .q{font-family:'Fraunces',serif;font-size:54px;line-height:.6;color:var(--gold);position:absolute;top:18px;left:16px}
+  .rev p{font-family:'Fraunces',serif;font-weight:400;font-size:17px;line-height:1.45;margin:32px 0 18px;letter-spacing:-0.01em}
+  .rev .sig{display:flex;align-items:center;gap:12px;border-top:1px solid var(--rule);padding-top:14px}
+  .rev .sig img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+  .rev .sig .n{font-weight:600;font-size:13px}
+  .rev .sig .c{font-size:11px;color:var(--muted)}
+  .rev .stars{margin-left:auto;color:var(--gold);font-size:12px}
+  /* Referral */
+  .ref{background:var(--ink);color:var(--ivory);padding:48px 0;position:relative;overflow:hidden}
+  .ref::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(600px 300px at 90% 10%, #b8903c22, transparent 60%),
+    radial-gradient(500px 300px at 10% 90%, #136a4322, transparent 60%);
+  }
+  .ref .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+  .ref h3{font-family:'Fraunces',serif;font-weight:700;font-size:clamp(32px,4vw,52px);line-height:1;letter-spacing:-0.02em;margin:0}
+  .ref h3 em{font-style:italic;color:var(--gold);font-weight:400}
+  .ref p{color:#c9c4b4;max-width:48ch;margin-top:14px;line-height:1.55}
+  .ref .box{background:#ffffff0d;border:1px solid #ffffff1f;padding:18px;border-radius:2px}
+  .ref .box .lbl{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:#cbb78a}
+  .ref .box .row{display:flex;gap:8px;margin-top:10px}
+  .ref .box input{flex:1;background:#00000040;border:1px solid #ffffff22;color:var(--ivory);padding:12px 14px;border-radius:2px;font-family:'JetBrains Mono',monospace;font-size:12px}
+  .ref .box .cp{background:var(--gold);color:#1a1206;border:none;padding:0 18px;border-radius:2px;font-weight:700;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+  /* Footer */
+  footer{background:var(--ivory-2);padding:40px 0 120px;border-top:1px solid var(--rule)}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+  footer h4{font-family:'Fraunces',serif;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:0 0 12px}
+  footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:13px;color:var(--muted)}
+  footer .legal{margin-top:32px;padding-top:18px;border-top:1px solid var(--rule);font-size:11px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+  /* Sticky ad */
+  .sticky-ad{position:fixed;left:0;right:0;bottom:0;height:58px;background:#fff;border-top:1px solid var(--rule);z-index:40;display:flex;align-items:center;box-shadow:0 -10px 24px -16px rgba(0,0,0,.2)}
+  .sticky-ad .inner{max-width:1280px;width:100%;margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:16px;justify-content:space-between}
+  .sticky-ad .lbl{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+  .sticky-ad .slot{flex:1;height:36px;border:1px dashed #00000033;border-radius:2px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:#f9f6ef}
+  .sticky-ad .x{width:26px;height:26px;border:1px solid var(--rule);background:#fff;border-radius:2px;cursor:pointer}
+  /* Floating chat */
+  .chat-fab{position:fixed;right:20px;bottom:80px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+  .chat-panel{width:320px;background:#fff;border:1px solid var(--rule);border-radius:2px;box-shadow:0 30px 60px -20px rgba(0,0,0,.3);overflow:hidden;display:none}
+  .chat-panel.open{display:block;animation:fadeUp .3s ease}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .chat-panel .hd{background:var(--ink);color:var(--ivory);padding:12px 14px;display:flex;justify-content:space-between;align-items:center}
+  .chat-panel .hd .who{font-family:'Fraunces',serif;font-weight:600;font-size:15px}
+  .chat-panel .hd .who small{display:block;font-family:'Inter';font-weight:500;font-size:10px;letter-spacing:.2em;color:#cbb78a;text-transform:uppercase;margin-top:2px}
+  .chat-panel .body{padding:14px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;background:var(--ivory)}
+  .chat-panel .msg{font-size:13px;line-height:1.5;padding:10px 12px;border-radius:2px;max-width:88%}
+  .chat-panel .msg.ag{background:#fff;border:1px solid var(--rule)}
+  .chat-panel .msg.us{background:var(--ink);color:var(--ivory);align-self:flex-end}
+  .chat-panel .ft{padding:10px;border-top:1px solid var(--rule);display:flex;gap:8px}
+  .chat-panel .ft input{flex:1;border:1px solid var(--rule);padding:9px 12px;font-size:12px;border-radius:2px;background:var(--ivory)}
+  .chat-fab .btn-round{width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--ivory);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);position:relative}
+  .chat-fab .btn-round::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--ink);opacity:.3;animation:ring 2s infinite}
+  @keyframes ring{0%{transform:scale(1);opacity:.5}100%{transform:scale(1.3);opacity:0}}
+  .chat-fab .ping{position:absolute;top:4px;right:4px;width:10px;height:10px;background:var(--rust);border-radius:50%;border:2px solid var(--ivory)}
+  /* Review modal */
+  .modal{position:fixed;inset:0;background:#0008;z-index:60;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.open{display:flex}
+  .modal .panel{background:var(--ivory);max-width:460px;width:100%;border:1px solid var(--rule);padding:26px;position:relative}
+  .modal h4{font-family:'Fraunces',serif;font-size:24px;margin:0 0 6px;letter-spacing:-0.01em}
+  .modal .sub{font-size:12px;color:var(--muted);margin-bottom:18px}
+  .modal input,.modal textarea,.modal select{width:100%;border:1px solid var(--rule);background:#fff;padding:11px 13px;font-size:13px;font-family:inherit;margin-bottom:10px;border-radius:2px}
+  .modal .row{display:flex;gap:10px}
+  .modal .close{position:absolute;top:14px;right:16px;background:none;border:none;font-size:20px;cursor:pointer}
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (max-width:860px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-aside{border-left:none;border-top:1px solid var(--rule);padding-left:0;padding-top:22px;margin-top:22px}
+    .band .grid{grid-template-columns:repeat(2,1fr)}
+    .partners .grid{grid-template-columns:repeat(3,1fr);gap:14px}
+    .ref .grid{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr 1fr}
+    .mast .mid{grid-template-columns:1fr;text-align:center;gap:8px}
+    .mast .left,.mast .right{display:none}
+    .nav{display:none}
+  }
+</style>
+</head>
+<body>
+<!-- Masthead -->
+<div class="mast">
+  <div class="wrap">
+    <div class="top">
+      <div class="l">
+        <span>Vol. MMXXVI · Issue № 11</span>
+        <span class="hide-m">Tuesday · Washington D.C.</span>
+      </div>
+      <div class="r">
+        <span><i class="fa-solid fa-shield-halved" style="color:var(--emerald)"></i> Audited · FTC-aligned</span>
+        <span>847,392 verified members</span>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="left">Est. 2026 · United States</div>
+      <div class="brand">ConsumerLuxe<small>The American Registry</small></div>
+      <div class="right">A private ledger of<br/>pre-funded retail credits</div>
+    </div>
+    <nav class="nav">
+      <a href="#registry">Registry</a>
+      <a href="#stats">Ledger</a>
+      <a href="#reviews">Testimonials</a>
+      <a href="#referral">Referral</a>
+      <a href="#" onclick="openChat();return false;">Concierge</a>
+    </nav>
+  </div>
+</div>
+<!-- Trust ticker -->
+<div class="ticker">
+  <div class="track" id="ticker">
+    <!-- populated by JS -->
+  </div>
+</div>
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <div class="kicker"><span class="line"></span> The Registry · 2026 Allocation Cycle</div>
+        <h1 class="display">Pre-funded shopping allowances, <em>issued</em> to verified American households.</h1>
+        <p class="lede">A private, audited ledger of retail credits — from $65 to $250 — available to U.S. residents who complete a thirty-second regional verification. No credit card. No subscription. Redeemable at partner merchants on the same day.</p>
+        <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+          <a class="btn btn-ink" href="#registry">Open the Registry <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="btn btn-ghost" href="#reviews">Read verified accounts</a>
+        </div>
+      </div>
+      <aside class="hero-aside reveal">
+        <div class="chip"><span class="dot"></span> Live allocation session</div>
+        <div class="counter" id="counter" style="margin-top:14px">
+          <span id="d">09</span><span class="unit">d</span>
+          <span id="h">14</span><span class="unit">h</span>
+          <span id="m">22</span><span class="unit">m</span>
+        </div>
+        <ul class="aside-list">
+          <li><span>Households verified</span><span class="mono">847,392</span></li>
+          <li><span>Vouchers redeemed</span><span class="mono">$214,068,441</span></li>
+          <li><span>Average rating</span><span class="mono">4.97 / 5</span></li>
+          <li><span>Active allocations</span><span class="mono" style="color:var(--rust)">12 of 50</span></li>
+        </ul>
+      </aside>
+    </div>
+    <!-- Partners -->
+    <div class="partners reveal">
+      <div class="grid">
+        <div>AMAZON</div>
+        <div>WALMART</div>
+        <div>TARGET</div>
+        <div>NORDSTROM</div>
+        <div>MACY'S</div>
+        <div>BEST&nbsp;BUY</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Ad slot 1 -->
+<div class="wrap" style="padding-top:10px">
+  <div class="ad">Slot A · Leaderboard 728×90 · Replace with Adsterra / Monetag tag</div>
+</div>
+<!-- Registry -->
+<section id="registry" class="wrap">
+  <div class="sec-head">
+    <div class="num">№ 01</div>
+    <h2>The Registry</h2>
+    <div class="meta">12 allocations · live</div>
+  </div>
+  <div class="grid-reg" id="grid"></div>
+</section>
+<!-- Ad slot 2 -->
+<div class="wrap">
+  <div class="ad" style="padding:22px">Slot B · Medium Rectangle 300×250 · Replace with AdSense / display tag</div>
+</div>
+<!-- Stats band -->
+<section id="stats" class="band reveal">
+  <div class="wrap">
+    <div class="grid">
+      <div><div class="k">Issued to date</div><div class="v mono">847,392</div><div class="s">American households</div></div>
+      <div><div class="k">Total value redeemed</div><div class="v mono">$214M</div><div class="s">Verified retail spend</div></div>
+      <div><div class="k">Median time to verify</div><div class="v mono">00:47</div><div class="s">Seconds, not minutes</div></div>
+      <div><div class="k">Audit authority</div><div class="v" style="font-style:italic">Kessler&nbsp;&amp;&nbsp;Roe</div><div class="s">Independent since 2024</div></div>
+    </div>
+  </div>
+</section>
+<!-- Reviews -->
+<section id="reviews" class="wrap">
+  <div class="sec-head">
+    <div class="num">№ 02</div>
+    <h2>In their own words</h2>
+    <div class="meta">
+      <button class="btn btn-ghost" style="padding:8px 14px" onclick="openModal()"><i class="fa-solid fa-pen-nib"></i> Share your account</button>
+    </div>
+  </div>
+  <div class="rev-grid" id="reviews-grid"></div>
+</section>
+<!-- Referral -->
+<section id="referral" class="ref reveal">
+  <div class="wrap">
+    <div class="grid">
+      <div>
+        <div class="kicker" style="color:#cbb78a"><span class="line" style="background:#cbb78a"></span> Referral · Double Allowance</div>
+        <h3>Send the registry to one verified friend. <em>Your credit doubles.</em></h3>
+        <p>When a friend you introduced completes their regional verification, your active allowance is re-issued at twice the original amount. Stacks with seasonal bonuses.</p>
+      </div>
+      <div class="box">
+        <div class="lbl">Your registry link</div>
+        <div class="row">
+          <input id="ref-link" value="https://consumerluxe.xyz/verify?ref=CLX-8841-2026" readonly>
+          <button class="cp" onclick="copyRef()">Copy</button>
+        </div>
+        <div style="margin-top:12px;font-size:11px;color:#c9c4b4;display:flex;justify-content:space-between">
+          <span>Referrals used: 0 of 1</span>
+          <span style="color:var(--gold)">Bonus status · pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Footer -->
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand" style="font-size:26px">ConsumerLuxe<small>The American Registry</small></div>
+        <p style="margin-top:14px;font-size:13px;color:var(--muted);max-width:40ch">An independent, audited registry of pre-funded retail allowances for verified U.S. residents. Not a government agency.</p>
+      </div>
+      <div>
+        <h4>Registry</h4>
+        <ul>
+          <li>Current allocations</li>
+          <li>Verification steps</li>
+          <li>Redemption guide</li>
+          <li>Partner merchants</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Program</h4>
+        <ul>
+          <li>Referral terms</li>
+          <li>Seasonal bonuses</li>
+          <li>Audit reports</li>
+          <li>Press kit</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Compliance</h4>
+        <ul>
+          <li>Privacy policy</li>
+          <li>Terms of use</li>
+          <li>CCPA disclosure</li>
+          <li>FTC alignment</li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <div>© 2026 ConsumerLuxe Inc. · For verified U.S. residents only. One allocation per household.</div>
+      <div class="mono">NODE · US-CR-8841 · TLS 1.3 · SHA256:9f8a…3a1c</div>
+    </div>
+  </div>
+</footer>
+<!-- Sticky ad -->
+<div class="sticky-ad" id="stickyAd">
+  <div class="inner">
+    <span class="lbl">Slot C · Anchored</span>
+    <div class="slot">320×50 / 300×50 sticky footer · Replace with your ad tag</div>
+    <button class="x" onclick="document.getElementById('stickyAd').style.display='none'">×</button>
+  </div>
+</div>
+<!-- Chat FAB -->
+<div class="chat-fab">
+  <div class="chat-panel" id="chatPanel">
+    <div class="hd">
+      <div class="who">Registry Concierge<small>Online · replies in seconds</small></div>
+      <button onclick="closeChat()" style="background:none;border:none;color:#fff;font-size:18px;cursor:pointer">×</button>
+    </div>
+    <div class="body" id="chatBody"></div>
+    <div class="ft">
+      <input id="chatInput" placeholder="Ask the concierge…" onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn btn-ink" style="padding:8px 12px" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+  <div class="btn-round" onclick="toggleChat()"><i class="fa-solid fa-concierge-bell"></i><span class="ping"></span></div>
+</div>
+<!-- Review modal -->
+<div class="modal" id="reviewModal" onclick="if(event.target.id==='reviewModal')closeModal()">
+  <div class="panel">
+    <button class="close" onclick="closeModal()">×</button>
+    <h4>Share your account.</h4>
+    <div class="sub">A short, verified note — published once reviewed by the registry.</div>
+    <form onsubmit="submitReview(event)">
+      <input id="rv-name" placeholder="Full name" required>
+      <input id="rv-city" placeholder="City, State (e.g. Brooklyn, NY)" required>
+      <select id="rv-amt" required>
+        <option value="">Allowance claimed</option>
+        <option>$65</option><option>$85</option><option>$95</option><option>$100</option>
+        <option>$110</option><option>$120</option><option>$135</option><option>$150</option>
+        <option>$175</option><option>$200</option><option>$225</option><option>$250</option>
+      </select>
+      <textarea id="rv-text" rows="4" placeholder="A sentence or two about how you used it…" required></textarea>
+      <div class="row">
+        <button type="button" class="btn btn-ghost" style="flex:1;justify-content:center" onclick="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-ink" style="flex:1;justify-content:center">Submit for review</button>
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+/* ====== Ticker ====== */
+const tickerItems = [
+  'FTC-aligned consumer standards','256-bit encrypted ledger','Independent audit · Kessler & Roe',
+  'One allocation per household','CCPA & state privacy compliant','847,392 verified Americans',
+  '$214M redeemed to date','Partnered with 6 national merchants','Verification · under 60 seconds',
+  'Seasonal bonus · NFL Playoffs +$25','Referral multiplier · 2× on verify'
+];
+const tk = document.getElementById('ticker');
+const htmlTk = tickerItems.map(t=>`<span><i class="fa-solid fa-asterisk"></i>${t}</span>`).join('');
+tk.innerHTML = htmlTk + htmlTk;
+/* ====== Registry cards ====== */
+const products = [
+  { n:'01', cat:'Women · Formal', title:'Evening Gowns, Floor-length', amt:'$150', code:'CLX-GOWN-7842',
+    imgs:['https://images.pexels.com/photos/13430188/pexels-photo-13430188.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/30514039/pexels-photo-30514039.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/18149119/pexels-photo-18149119.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'02', cat:'Men · Outerwear', title:'Selvedge Denim Jacket', amt:'$120', code:'CLX-DENM-3191',
+    imgs:['https://images.pexels.com/photos/3649765/pexels-photo-3649765.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/2765557/pexels-photo-2765557.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/2460488/pexels-photo-2460488.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'03', cat:'Footwear · Sport', title:'Performance Running Sneaker', amt:'$100', code:'CLX-RUN-6627',
+    imgs:['https://images.pexels.com/photos/14703446/pexels-photo-14703446.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/19882430/pexels-photo-19882430.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/27988921/pexels-photo-27988921.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'04', cat:'Men · Accessories', title:'Swiss Chronograph Wristwatch', amt:'$200', code:'CLX-WATC-9045',
+    imgs:['https://images.pexels.com/photos/28977357/pexels-photo-28977357.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/8839887/pexels-photo-8839887.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/6157408/pexels-photo-6157408.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'05', cat:'Men · Formal', title:'Tailored Wool Blazer', amt:'$175', code:'CLX-BLAZ-5519',
+    imgs:['https://images.pexels.com/photos/16825855/pexels-photo-16825855.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/15866461/pexels-photo-15866461.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/3613388/pexels-photo-3613388.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'06', cat:'Women · Casual', title:'Summer Floral Midi Dress', amt:'$95', code:'CLX-DRES-2183',
+    imgs:['https://images.pexels.com/photos/17658510/pexels-photo-17658510.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/22866123/pexels-photo-22866123.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/20192970/pexels-photo-20192970.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'07', cat:'Women · Bags', title:'Italian Leather Handbag', amt:'$225', code:'CLX-BAGS-7740',
+    imgs:['https://images.pexels.com/photos/19869754/pexels-photo-19869754.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/27174539/pexels-photo-27174539.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/34976481/pexels-photo-34976481.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'08', cat:'Women · Athleisure', title:'Premium Activewear Set', amt:'$70', code:'CLX-FIT-2140',
+    imgs:['https://images.pexels.com/photos/3822906/pexels-photo-3822906.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/4167194/pexels-photo-4167194.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/1552106/pexels-photo-1552106.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'09', cat:'Women · Street', title:'Oversized Knit Cardigan', amt:'$85', code:'CLX-KNIT-4421',
+    imgs:['https://images.pexels.com/photos/28666282/pexels-photo-28666282.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/13214673/pexels-photo-13214673.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/9476335/pexels-photo-9476335.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'10', cat:'Men · Footwear', title:'Leather Low-top Sneaker', amt:'$110', code:'CLX-SNKR-8812',
+    imgs:['https://images.pexels.com/photos/2529148/pexels-photo-2529148.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/3771099/pexels-photo-3771099.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/1598505/pexels-photo-1598505.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'11', cat:'Women · Tops', title:'Silk Blouse, Long Sleeve', amt:'$75', code:'CLX-BLOU-4477',
+    imgs:['https://images.pexels.com/photos/1183266/pexels-photo-1183266.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/7048409/pexels-photo-7048409.jpeg?auto=compress&cs=tinysrgb&w=900'] },
+  { n:'12', cat:'Unisex · Eyewear', title:'Acetate Sunglasses', amt:'$65', code:'CLX-SUNG-9923',
+    imgs:['https://images.pexels.com/photos/1036808/pexels-photo-1036808.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/1457812/pexels-photo-1457812.jpeg?auto=compress&cs=tinysrgb&w=900','https://images.pexels.com/photos/984763/pexels-photo-984763.jpeg?auto=compress&cs=tinysrgb&w=900'] }
+];
+const revealed = {};
+function renderGrid(){
+  const g = document.getElementById('grid');
+  g.innerHTML = products.map((p,i)=>{
+    const isR = revealed[p.id||p.n];
+    const parts = p.code.split('-');
+    return `
+    <article class="card reveal">
+      <div class="idx">№ ${p.n}</div>
+      <div class="tier">Tier 1</div>
+      <div class="media" data-idx="${i}">
+        ${p.imgs.map((src,j)=>`<img src="${src}" alt="${p.title}" class="${j===0?'on':''}" loading="lazy">`).join('')}
+        <div class="dots">${p.imgs.map((_,j)=>`<i class="${j===0?'on':''}"></i>`).join('')}</div>
+      </div>
+      <div class="body">
+        <div class="cat">${p.cat}</div>
+        <div class="title">${p.title}</div>
+        <div class="price"><span class="amt">${p.amt}</span><span class="lbl">allowance</span></div>
+        <div class="voucher">
+          <div>
+            <div class="k">Voucher</div>
+            <div class="v mono">${parts[0]}-${parts[1]}-<span class="hide">${isR?parts[2]:'XXXX'}</span></div>
+          </div>
+          <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)">${isR?'unlocked':'sealed'}</div>
+        </div>
+        <div class="actions">
+          <!-- Reveal: opens CPA offer in new tab. Replace CPA_LINK below with your offer URL. -->
+          <button class="a-btn a-reveal ${isR?'done':''}" onclick="onReveal('${p.n}','${p.code}')">${isR?'✓ Unlocked':'Reveal'}</button>
+          <!-- Shop: opens retail link. Replace SHOP_LINK below with Amazon/Walmart/your affiliate URL. -->
+          <button class="a-btn a-shop" onclick="onShop(${i})">Shop now</button>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  observeReveal();
+  startCarousels();
+}
+/* ====== Carousels ====== */
+let carTimer;
+function startCarousels(){
+  clearInterval(carTimer);
+  carTimer = setInterval(()=>{
+    document.querySelectorAll('.media').forEach(m=>{
+      const imgs = m.querySelectorAll('img');
+      const dots = m.querySelectorAll('.dots i');
+      let on = [...imgs].findIndex(x=>x.classList.contains('on'));
+      on = (on+1) % imgs.length;
+      imgs.forEach((x,i)=>x.classList.toggle('on', i===on));
+      dots.forEach((x,i)=>x.classList.toggle('on', i===on));
+    });
+  }, 3500);
+}
+/* ====== Actions ====== */
+function onReveal(n, code){
+  revealed[n] = true;
+  renderGrid();
+  // ============================================================
+  // CPA LINK — paste your Adsterra / Monetag / CPA offer URL here
+  const CPA_LINK = "https://your-cpa-offer-link.com";
+  // ============================================================
+  window.open(CPA_LINK, "_blank", "noopener");
+}
+function onShop(i){
+  // ============================================================
+  // SHOP LINK — paste your Amazon / Walmart / affiliate URL here
+  const SHOP_LINK = "https://www.amazon.com";
+  // ============================================================
+  window.open(SHOP_LINK, "_blank", "noopener");
+}
+/* ====== Reviews ====== */
+let reviews = [
+  { name:'Jessica M.', city:'Brooklyn, NY', amt:'$150', text:'Sealed my evening-gown voucher in under a minute and applied it the same evening. The $150 came off at checkout with no questions.' },
+  { name:'Marcus T.', city:'Austin, TX', amt:'$100', text:'Sceptical until the code actually cleared. Bought running shoes I had been watching for months. Already sent my registry link to a cousin.' },
+  { name:'Priya K.', city:'San Jose, CA', amt:'$225', text:'Used the handbag allowance on a leather tote I would never have bought full price. Verification was the easiest part of the whole thing.' }
+];
+function renderReviews(){
+  const g = document.getElementById('reviews-grid');
+  g.innerHTML = reviews.map(r=>`
+    <div class="rev reveal">
+      <div class="q">"</div>
+      <p>${r.text}</p>
+      <div class="sig">
+        <img src="https://i.pravatar.cc/80?u=${encodeURIComponent(r.name)}" alt="">
+        <div>
+          <div class="n">${r.name} <span style="color:var(--muted);font-weight:400">· ${r.amt} claim</span></div>
+          <div class="c">${r.city}</div>
+        </div>
+        <div class="stars">★★★★★</div>
+      </div>
+    </div>`).join('');
+  observeReveal();
+}
+function openModal(){document.getElementById('reviewModal').classList.add('open')}
+function closeModal(){document.getElementById('reviewModal').classList.remove('open')}
+function submitReview(e){
+  e.preventDefault();
+  reviews.unshift({
+    name:document.getElementById('rv-name').value,
+    city:document.getElementById('rv-city').value,
+    amt:document.getElementById('rv-amt').value,
+    text:document.getElementById('rv-text').value
+  });
+  closeModal();
+  e.target.reset();
+  renderReviews();
+}
+/* ====== Referral ====== */
+function copyRef(){
+  const el = document.getElementById('ref-link');
+  el.select(); navigator.clipboard.writeText(el.value);
+  const btn = event.target; const t = btn.textContent; btn.textContent='Copied'; setTimeout(()=>btn.textContent=t,1400);
+}
+/* ====== Counter ====== */
+function startCounter(){
+  let s = 9*86400 + 14*3600 + 22*60;
+  const d=document.getElementById('d'),h=document.getElementById('h'),m=document.getElementById('m');
+  const pad=n=>String(n).padStart(2,'0');
+  setInterval(()=>{
+    s = s>0? s-1 : 10*86400;
+    d.textContent = pad(Math.floor(s/86400));
+    h.textContent = pad(Math.floor((s%86400)/3600));
+    m.textContent = pad(Math.floor((s%3600)/60));
+  },1000);
+}
+/* ====== Chat ====== */
+const chatScript = [
+  {r:'ag',t:'Good afternoon — I am the registry concierge. How may I assist with your allocation today?'},
+  {r:'us',t:'Is this actually legitimate? I have been burned before.'},
+  {r:'ag',t:'Completely reasonable to ask. The registry is independently audited by Kessler & Roe, operates under FTC-aligned standards, and has issued credits to 847,392 verified U.S. households this year.'},
+  {r:'us',t:'How long does verification take?'},
+  {r:'ag',t:'About 47 seconds on average. You confirm a regional zip code, and your sealed voucher unlocks instantly. No card, no subscription.'},
+  {r:'us',t:'What about the World Cup / NFL bonus?'},
+  {r:'ag',t:'During the NFL Playoffs window, every verified claim receives an additional +$25 stacked on top. The bonus ends February 12.'}
+];
+let chatIdx = 0;
+function openChat(){document.getElementById('chatPanel').classList.add('open');if(chatIdx===0)playChat();}
+function closeChat(){document.getElementById('chatPanel').classList.remove('open')}
+function toggleChat(){const p=document.getElementById('chatPanel');p.classList.contains('open')?closeChat():openChat();if(chatIdx===0)playChat();}
+function playChat(){
+  if(chatIdx>=chatScript.length) return;
+  const body = document.getElementById('chatBody');
+  const m = chatScript[chatIdx++];
+  const div = document.createElement('div');
+  div.className = 'msg '+(m.r==='ag'?'ag':'us');
+  div.textContent = m.t;
+  body.appendChild(div); body.scrollTop = body.scrollHeight;
+  setTimeout(playChat, 1100);
+}
+function sendChat(){
+  const i=document.getElementById('chatInput'); const v=i.value.trim(); if(!v)return;
+  const body=document.getElementById('chatBody');
+  const d=document.createElement('div'); d.className='msg us'; d.textContent=v; body.appendChild(d);
+  i.value=''; body.scrollTop=body.scrollHeight;
+  setTimeout(()=>{
+    const a=document.createElement('div'); a.className='msg ag';
+    a.textContent='Thank you — a concierge will follow up shortly. In the meantime, your current allocations are listed in the Registry above.';
+    body.appendChild(a); body.scrollTop=body.scrollHeight;
+  },900);
+}
+/* ====== Reveal on scroll ====== */
+function observeReveal(){
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal:not(.in)').forEach(el=>io.observe(el));
+}
+/* ====== Init ====== */
